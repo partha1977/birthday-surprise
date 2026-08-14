@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎉</title>
+
+<style>
+:root {
+    --primary: #ff477e;
+    --primary-hover: #ff2a63;
+    --bg-gradient: linear-gradient(135deg, #fff0f5 0%, #ffe4e1 100%);
+    --shadow: 0 10px 30px rgba(255, 71, 126, 0.2);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body{
+    background: var(--bg-gradient);
+    overflow:hidden;
+    color:#2d3748;
+    height: 100vh;
+}
+
+.screen{
+    width:100%;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    position:absolute;
+    padding: 20px;
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 1;
+    transform: scale(1);
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.92) translateY(20px);
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 24px;
+    text-align: center;
+    background: linear-gradient(45deg, #ff477e, #7928ca);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.3;
+}
+
+h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 30px;
+    color: #4a5568;
+    text-align: center;
+}
+
+button{
+    padding: 16px 40px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    background: var(--primary);
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    box-shadow: var(--shadow);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+button:hover{
+    background: var(--primary-hover);
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 15px 35px rgba(255, 71, 126, 0.35);
+}
+
+canvas{
+    position:absolute;
+    top:0;
+    left:0;
+    pointer-events:none;
+    z-index: 10;
+}
+
+.bg-sparkles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    top: 0;
+    left: 0;
+    z-index: 0;
+}
+/* Gift Box Design */
+.gift-container {
+    height: 260px;
+    display: flex;
+    align-items: flex-end;
+    margin-bottom: 20px;
+}
+
+.gift{
+    width:180px;
+    height:180px;
+    position:relative;
+    cursor:pointer;
+    animation:bounce 2s infinite ease-in-out;
+}
+
+.box{
+    width:180px;
+    height:140px;
+    background: linear-gradient(135deg, #ff4d6d, #ff758f);
+    position:absolute;
+    bottom:0;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 15px 30px rgba(255, 77, 109, 0.3);
+}
+
+.lid{
+    width:192px;
+    height:44px;
+    background: linear-gradient(135deg, #ff2a54, #ff4d6d);
+    position:absolute;
+    left:-6px;
+    top:0px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: all 0.8s cubic-bezier(0.68, -0.6, 0.32, 1.6);
+    z-index: 2;
+}
+
+.ribbon-v{
+    width:34px;
+    height:100%;
+    background: linear-gradient(to right, #ffe066, #fcc419);
+    position:absolute;
+    left:73px;
+}
+
+.ribbon-h{
+    width:100%;
+    height:30px;
+    background: linear-gradient(to bottom, #ffe066, #fcc419);
+    position:absolute;
+    top:55px;
+}
+
+.lid .ribbon-v {
+    height: 44px;
+}
+
+/* Elegant Gift Bow */
+.bow {
+    position: absolute;
+    top: -20px;
+    left: 65px;
+    width: 50px;
+    height: 20px;
+    z-index: 3;
+    transition: opacity 0.4s;
+}
+.bow::before, .bow::after {
+    content: '';
+    position: absolute;
+    width: 28px;
+    height: 24px;
+    border: 6px solid #fcc419;
+    border-radius: 50%;
+}
+.bow::before { left: -10px; transform: rotate(-30deg); }
+.bow::after { right: -10px; transform: rotate(30deg); }
+
+.open .lid {
+    transform: translateY(-140px) rotate(-35deg) scale(0.8);
+    opacity:0;
+}
+.open .bow {
+    opacity: 0;
+}
+
+@keyframes bounce{
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-20px) scale(0.98); }
+}
+
+/* Cake Design */
+.cake-container {
+    margin-bottom: 40px;
+}
+
+.cake{
+    position:relative;
+    width:280px;
+    height:220px;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    align-items:center;
+}
+
+.layer {
+    position: relative;
+    border-radius: 16px 16px 12px 12px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.06);
+    overflow: hidden;
+}
+
+.layer::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 22px;
+    border-radius: 16px 16px 0 0;
+}
+
+.layer1{
+    width:260px;
+    height:90px;
+    background: linear-gradient(135deg, #653b1b, #4a2810);
+    z-index: 1;
+}
+.layer1::after {
+    background: repeating-linear-gradient(90deg, #fff, #fff 15px, #ff85a2 15px, #ff85a2 30px);
+    opacity: 0.85;
+}
+
+.layer2{
+    width:200px;
+    height:75px;
+    background: linear-gradient(135deg, #ff85a2, #ffb7b2);
+    margin-bottom: -4px;
+    z-index: 2;
+}
+.layer2::after {
+    background: #ffffff;
+    height: 18px;
+    box-shadow: 0 5px 0 rgba(0,0,0,0.03);
+}
+
+/* Frosting Drips */
+.drips {
+    position: absolute;
+    top: 15px;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    z-index: 3;
+}
+.drip {
+    width: 12px;
+    height: 16px;
+    background: #ffffff;
+    border-radius: 0 0 20px 20px;
+}
+
+.candle {
+    width: 14px;
+    height: 55px;
+    background: linear-gradient(to right, #4cc9f0, #4895ef);
+    position: absolute;
+    bottom: 160px;
+    border-radius: 6px;
+    z-index: 4;
+    box-shadow: inset -3px 0 0 rgba(0,0,0,0.1);
+}
+
+.candle::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 6px;
+    width: 2px;
+    height: 6px;
+    background: #444;
+}
+
+.flame {
+    width: 18px;
+    height: 28px;
+    background: radial-gradient(circle at bottom, #ffee55 10%, #ff7b00 60%, rgba(255,0,0,0) 90%);
+    border-radius: 50% 50% 20% 20% / 60% 60% 40% 40%;
+    position: absolute;
+    bottom: 218px;
+    z-index: 5;
+    animation: flicker 0.15s infinite alternate ease-in-out;
+    filter: drop-shadow(0 0 12px #ff7b00);
+}
+
+.flame.blown-out {
+    display: none;
+}
+
+@keyframes flicker {
+    0% { transform: scale(1) rotate(-1deg); }
+    100% { transform: scale(1.15) rotate(2deg); filter: drop-shadow(0 0 18px #ffaa00); }
+}
+
+/* Birthday Wish Card & Photo Layout */
+.card-frame {
+    background: white;
+    padding: 24px;
+    border-radius: 24px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    border: 1px solid rgba(255, 71, 126, 0.1);
+}
+
+.photo-box {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: #f7fafc;
+    border: 4px solid var(--primary);
+    margin: 0 auto 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(255, 71, 126, 0.15);
+}
+
+.photo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-placeholder-text {
+    font-size: 13px;
+    color: #a0aec0;
+    padding: 10px;
+    font-weight: 500;
+}
+
+.wishes-scroller {
+    max-height: 200px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+    padding-right: 5px;
+    text-align: left;
+}
+
+.wishes-scroller::-webkit-scrollbar {
+    width: 6px;
+}
+.wishes-scroller::-webkit-scrollbar-thumb {
+    background-color: #cbd5e0;
+    border-radius: 10px;
+}
+
+.wish-paragraph {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #4a5568;
+    margin-bottom: 14px;
+}
+</style>
+</head>
+<body>
+
+<svg class="bg-sparkles" xmlns="http://w3.org"></svg>
+<canvas id="confetti"></canvas>
+
+<!-- Screen 1: Welcome -->
+<div id="screen1" class="screen">
+    <h1>Someone has a special day today... 👀</h1>
+    <button onclick="nextScreen(1, 2)">Who could it be?</button>
+</div>
+
+<!-- Screen 2: The Gift Box -->
+<div id="screen2" class="screen hidden">
+    <h2>A special delivery just for you! 🎁</h2>
+    <div class="gift-container">
+        <div class="gift" id="giftBox" onclick="openGift()">
+            <div class="bow"></div>
+            <div class="lid">
+                <div class="ribbon-v"></div>
+            </div>
+            <div class="box">
+                <div class="ribbon-v"></div>
+                <div class="ribbon-h"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Screen 3: The Cake -->
+<div id="screen3" class="screen hidden">
+    <h1 id="wishText">Make a quiet wish... 🎂</h1>
+    <h2>Then click to blow out your candle!</h2>
+    <div class="cake-container">
+        <div class="cake">
+            <div class="flame" id="cakeFlame" onclick="blowCandle()"></div>
+            <div class="candle"></div>
+            <div class="layer layer2">
+                <div class="drips">
+                    <div class="drip"></div>
+                    <div class="drip" style="height:22px;"></div>
+                    <div class="drip"></div>
+                    <div class="drip" style="height:19px;"></div>
+                </div>
+            </div>
+            <div class="layer layer1"></div>
+        </div>
+    </div>
+    <button id="actionBtn" onclick="blowCandle()">Blow Candle 💨</button>
+</div>
+
+<!-- Screen 4: Personalized Wishes & Photo Card -->
+<div id="screen4" class="screen hidden">
+    <h1>Happy Birthday! 🎉</h1>
+    
+    <div class="card-frame">
+        <!-- Interactive Photo Area -->
+        <div class="photo-box" onclick="document.getElementById('imageLoader').click()">
+            <input type="file" id="imageLoader" accept="image/*" style="display:none;" onchange="loadPhoto(event)">
+            <div id="photoPlaceholder" class="photo-placeholder-text">Click here to upload your favorite picture 📸</div>
+            <img id="birthdayPhoto" style="display:none;">
+        </div>
+
+        <!-- Custom Birthday Text Box -->
+        <div class="wishes-scroller">
+            <p class="wish-paragraph">✨ Wishing you a spectacular year ahead filled with magic, laughter, and endless success!</p>
+            <p class="wish-paragraph">❤️ May every single dream you hold close to your heart find its path to coming true today.</p>
+            <p class="wish-paragraph">🌟 Thank you for being such an incredible person and making the world a much brighter place just by being in it.</p>
+            <p class="wish-paragraph">🥳 Here's to making memories, eating delicious food, and celebrating YOU all day long!</p>
+        </div>
+
+        <button onclick="startConfettiLoop()">More Confetti! 🥳</button>
+    </div>
+</div>
+<script>
+// Navigation Screen Transitions
+function nextScreen(current, next) {
+    document.getElementById(`screen${current}`).classList.add('hidden');
+    document.getElementById(`screen${next}`).classList.remove('hidden');
+}
+
+// Interactive Gift Box Logic
+function openGift() {
+    const gift = document.getElementById('giftBox');
+    gift.classList.add('open');
+    setTimeout(() => {
+        nextScreen(2, 3);
+    }, 1100);
+}
+
+// Interactive Candle Logic
+function blowCandle() {
+    const flame = document.getElementById('cakeFlame');
+    const text = document.getElementById('wishText');
+    const btn = document.getElementById('actionBtn');
+    
+    if(!flame.classList.contains('blown-out')) {
+        flame.classList.add('blown-out');
+        text.innerHTML = "Wishes sent! ✨";
+        btn.innerHTML = "Open Your Card! 💌";
+        btn.setAttribute('onclick', 'nextScreen(3, 4); initConfetti();');
+        initConfetti();
+    }
+}
+
+// Local Photo Display Loader Engine
+function loadPhoto(event) {
+    const output = document.getElementById('birthdayPhoto');
+    const placeholder = document.getElementById('photoPlaceholder');
+    
+    if(event.target.files && event.target.files[0]) {
+        output.src = URL.createObjectURL(event.target.files[0]);
+        output.style.display = 'block';
+        placeholder.style.display = 'none';
+    }
+}
+
+// Beautiful Floating Background Sparkle System
+function createBgSparkles() {
+    const svg = document.querySelector('.bg-sparkles');
+    const colors = ['#ff477e', '#ffb7b2', '#ffe066', '#4cc9f0'];
+    for (let i = 0; i < 25; i++) {
+        const circle = document.createElementNS("http://w3.org", "circle");
+        circle.setAttribute("cx", Math.random() * 100 + "%");
+        circle.setAttribute("cy", Math.random() * 100 + "%");
+        circle.setAttribute("r", Math.random() * 4 + 2);
+        circle.setAttribute("fill", colors[Math.floor(Math.random() * colors.length)]);
+        circle.setAttribute("opacity", Math.random() * 0.4 + 0.1);
+        svg.appendChild(circle);
+    }
+}
+createBgSparkles();
+
+// Premium HTML5 Canvas Confetti System
+const canvas = document.getElementById('confetti');
+const ctx = canvas.getContext('2d');
+let particles = [];
+let animationFrameId;
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+function initConfetti() {
+    for (let i = 0; i < 180; i++) {
+        particles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height - canvas.height,
+            r: Math.random() * 5 + 4,
+            d: Math.random() * canvas.height,
+            color: `hsl(${Math.random() * 360}, 85%, 60%)`,
+            tilt: Math.random() * 12 - 6,
+            tiltAngleIncremental: Math.random() * 0.06 + 0.02,
+            tiltAngle: 0
+        });
+    }
+    updateConfetti();
+}
+
+function updateConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    
+    particles.forEach((p, index) => {
+        p.tiltAngle += p.tiltAngleIncremental;
+        p.y += (Math.cos(p.d) + 3.5 + p.r / 2) / 2;
+        p.x += Math.sin(p.tiltAngle) * 1.5;
+        p.tilt = Math.sin(p.tiltAngle - index / 3) * 15;
+
+        ctx.beginPath();
+        ctx.lineWidth = p.r;
+        ctx.strokeStyle = p.color;
+        ctx.moveTo(p.x + p.tilt + p.r / 2, p.y);
+        ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r / 2);
+        ctx.stroke();
+    });
+
+    particles = particles.filter(p => p.y < canvas.height);
+    
+    if (particles.length > 0) {
+        animationFrameId = requestAnimationFrame(updateConfetti);
+    }
+}
+
+function startConfettiLoop() {
+    cancelAnimationFrame(animationFrameId);
+    particles = [];
+    initConfetti();
+}
+</script>
+</body>
+</html>
